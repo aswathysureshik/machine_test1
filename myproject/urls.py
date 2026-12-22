@@ -20,5 +20,7 @@ from myapp import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("addcategory",views.add_category)
+    path("allcategory",views.all_category),
+    path("addcategory",views.add_category),
+    path("singlecategory",views.single_category)
 ]
