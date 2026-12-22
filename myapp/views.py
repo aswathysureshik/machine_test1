@@ -13,6 +13,12 @@ def all_category(request):
     return Response(json_data)
 
 
+@api_view(["GET"])
+def single_category(request,id):
+    category_data=Category.objects.get(id=id)
+    serializer_obj=CategorySerializer(category_data,many=False)
+    json_data=serializer_obj.data
+    return Response(json_data)
 
 
 @api_view(["POST"])
