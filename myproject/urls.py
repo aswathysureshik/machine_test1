@@ -22,6 +22,9 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("allcategory",views.all_category),
     path("addcategory",views.add_category),
-    path("singlecategory",views.single_category),
-    path("deletecategory/<int:id>",views.delete_category)
+    path("singlecategory/<int:id>",views.single_category),
+    path("deletecategory/<int:id>",views.delete_category),
+    path("allfood",views.all_food),
+    path("singlefood/<int:id>",views.single_food),
+    path("addfood",views.add_food)
 ]
