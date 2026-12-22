@@ -56,3 +56,13 @@ def single_food(request,id):
     return Response(json_data)
 
 
+@api_view(["POST"])
+def add_food(request):
+    serializer_obj=FoodSerializer(data=request.data)
+    if serializer_obj.is_valid():
+        serializer_obj.save()
+        return Response("Food Added")
+    return Response(serializer_obj.errors)
+
+
+
