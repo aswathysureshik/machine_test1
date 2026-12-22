@@ -37,6 +37,15 @@ def delete_category(request,id):
     return Response("Category deleted")
 
 
+@api_view(["PUT"])
+def update_category(request,id):
+    category_data=Category.objects.get(id=id)
+    serializer_obj=CategorySerializer(data=request.data,instance=category_data,partial=True)
+    if serializer_obj.is_valid():
+            serializer_obj.save()
+            return Response("Category updated")
+    return Response(serializer_obj.errors)
+
 
 
 @api_view(["GET"])
