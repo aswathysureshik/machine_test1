@@ -13,3 +13,15 @@ def all_category(request):
     return Response(json_data)
 
 
+
+
+@api_view(["POST"])
+def add_category(request):
+    serializer_obj=CategorySerializer(data=request.data)
+    if serializer_obj.is_valid():
+        serializer_obj.save()
+        return Response("Category Added")
+    return Response(serializer_obj.errors)
+
+
+
