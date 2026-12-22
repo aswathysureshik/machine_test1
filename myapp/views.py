@@ -31,3 +31,11 @@ def add_category(request):
 
 
 
+@api_view(["POST"])
+def delete_category(request,id):
+    data=Category.objects.get(id=id)
+    data.delete()
+    return Response("Category deleted")
+
+
+
