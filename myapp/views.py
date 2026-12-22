@@ -48,3 +48,11 @@ def all_food(request):
     return Response(json_data)
 
 
+@api_view(["GET"])
+def single_food(request,id):
+    food_data=Food.objects.get(id=id)
+    serializer_obj=FoodSerializer(food_data,many=False)
+    json_data=serializer_obj.data
+    return Response(json_data)
+
+
