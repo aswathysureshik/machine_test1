@@ -39,3 +39,12 @@ def delete_category(request,id):
 
 
 
+
+@api_view(["GET"])
+def all_food(request):
+    food_data=Food.objects.all()
+    serializer_obj=FoodSerializer(food_data,many=True)
+    json_data=serializer_obj.data
+    return Response(json_data)
+
+
