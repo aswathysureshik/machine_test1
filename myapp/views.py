@@ -30,7 +30,6 @@ def add_category(request):
     return Response(serializer_obj.errors)
 
 
-
 @api_view(["POST"])
 def delete_category(request,id):
     data=Category.objects.get(id=id)
@@ -65,4 +64,8 @@ def add_food(request):
     return Response(serializer_obj.errors)
 
 
-
+@api_view(["POST"])
+def delete_food(request,id):
+    data=Food.objects.get(id=id)
+    data.delete()
+    return Response("Food deleted")
